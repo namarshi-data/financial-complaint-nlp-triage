@@ -1,0 +1,101 @@
+{
+  "row_count": 2326246,
+  "column_count": 22,
+  "date_min": "2011-12-01 00:00:00",
+  "date_max": "2021-11-02 00:00:00",
+  "narrative_coverage": 0.3479180619762484,
+  "top_products": [
+    {
+      "Product": "Credit reporting, credit repair services, or other personal consumer reports",
+      "complaint_count": 861526,
+      "share": 0.37035034127946914
+    },
+    {
+      "Product": "Debt collection",
+      "complaint_count": 388108,
+      "share": 0.16683876081893317
+    },
+    {
+      "Product": "Mortgage",
+      "complaint_count": 339965,
+      "share": 0.1461431852005334
+    },
+    {
+      "Product": "Credit reporting",
+      "complaint_count": 140431,
+      "share": 0.06036807801066611
+    },
+    {
+      "Product": "Credit card or prepaid card",
+      "complaint_count": 124830,
+      "share": 0.053661564598069166
+    },
+    {
+      "Product": "Checking or savings account",
+      "complaint_count": 103548,
+      "share": 0.04451291909798018
+    },
+    {
+      "Product": "Credit card",
+      "complaint_count": 89190,
+      "share": 0.03834074298247047
+    },
+    {
+      "Product": "Bank account or service",
+      "complaint_count": 86206,
+      "share": 0.03705798956774133
+    },
+    {
+      "Product": "Student loan",
+      "complaint_count": 63561,
+      "share": 0.02732342151260013
+    },
+    {
+      "Product": "Money transfer, virtual currency, or money service",
+      "complaint_count": 33810,
+      "share": 0.014534146431632767
+    }
+  ],
+  "top_issues": [
+    {
+      "Issue": "Incorrect information on your report",
+      "complaint_count": 534315
+    },
+    {
+      "Issue": "Problem with a credit reporting company's investigation into an existing problem",
+      "complaint_count": 232009
+    },
+    {
+      "Issue": "Attempts to collect debt not owed",
+      "complaint_count": 118286
+    },
+    {
+      "Issue": "Loan modification,collection,foreclosure",
+      "complaint_count": 112309
+    },
+    {
+      "Issue": "Incorrect information on credit report",
+      "complaint_count": 102686
+    },
+    {
+      "Issue": "Improper use of your report",
+      "complaint_count": 81049
+    },
+    {
+      "Issue": "Loan servicing, payments, escrow account",
+      "complaint_count": 77333
+    },
+    {
+      "Issue": "Managing an account",
+      "complaint_count": 65118
+    },
+    {
+      "Issue": "Cont'd attempts collect debt not owed",
+      "complaint_count": 60676
+    },
+    {
+      "Issue": "Written notification about debt",
+      "complaint_count": 56360
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "experiment_id": "distilbert_len384_weighted",
+  "model_checkpoint": "distilbert-base-uncased",
+  "sample_size": 9574,
+  "train_records": 7659,
+  "test_records": 1915,
+  "num_labels": 14,
+  "max_length": 384,
+  "train_batch_size": 4,
+  "epochs": 3,
+  "loss_type": "class_weighted",
+  "gpu_available": true,
+  "gpu_name": "NVIDIA GeForce RTX 2070",
+  "eval_metrics": {
+    "eval_loss": 1.0402050018310547,
+    "eval_accuracy": 0.6981723237597911,
+    "eval_macro_f1": 0.6793032664351539,
+    "eval_weighted_f1": 0.6898867560013062,
+    "eval_runtime": 31.8517,
+    "eval_samples_per_second": 60.122,
+    "eval_steps_per_second": 15.038,
+    "epoch": 3.0
+  },
+  "classification_report_path": "d:\\Banking and Finance\\Projects\\financial-complaint-analytics-nlp-agent\\reports\\distilbert_len384_weighted_classification_report.csv",
+  "confusion_matrix_path": "d:\\Banking and Finance\\Projects\\financial-complaint-analytics-nlp-agent\\reports\\distilbert_len384_weighted_confusion_matrix.csv"
+}

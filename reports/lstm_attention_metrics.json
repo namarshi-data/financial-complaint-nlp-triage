@@ -1,0 +1,112 @@
+{
+  "model": "lstm_attention",
+  "accuracy": 0.7795578220715819,
+  "macro_f1": 0.5442650180953532,
+  "weighted_f1": 0.8009371357860524,
+  "classification_report": {
+    "bank_account": {
+      "precision": 0.8190903986524425,
+      "recall": 0.6994629842731108,
+      "f1-score": 0.754564733874722,
+      "support": 10428.0
+    },
+    "consumer_loan": {
+      "precision": 0.28465346534653463,
+      "recall": 0.42592592592592593,
+      "f1-score": 0.34124629080118696,
+      "support": 1890.0
+    },
+    "credit_card_or_prepaid_card": {
+      "precision": 0.7378878940267386,
+      "recall": 0.7573487757285832,
+      "f1-score": 0.747491690740223,
+      "support": 15887.0
+    },
+    "credit_reporting": {
+      "precision": 0.9349468430588316,
+      "recall": 0.7944115255024979,
+      "f1-score": 0.8589689232267081,
+      "support": 68856.0
+    },
+    "debt_collection": {
+      "precision": 0.8204281606134839,
+      "recall": 0.738660700015982,
+      "f1-score": 0.7774002556684384,
+      "support": 31285.0
+    },
+    "money_transfer": {
+      "precision": 0.6404629852905716,
+      "recall": 0.719588187483067,
+      "f1-score": 0.6777239091605002,
+      "support": 3691.0
+    },
+    "money_transfers": {
+      "precision": 0.20475319926873858,
+      "recall": 0.7491638795986622,
+      "f1-score": 0.32160804020100503,
+      "support": 299.0
+    },
+    "mortgage": {
+      "precision": 0.8940936863543788,
+      "recall": 0.9101948936674368,
+      "f1-score": 0.9020724476017143,
+      "support": 16881.0
+    },
+    "other_financial_service": {
+      "precision": 0.011627906976744186,
+      "recall": 0.46551724137931033,
+      "f1-score": 0.0226890756302521,
+      "support": 58.0
+    },
+    "payday_loan": {
+      "precision": 0.10639175257731959,
+      "recall": 0.7413793103448276,
+      "f1-score": 0.18608005769924268,
+      "support": 348.0
+    },
+    "payday_loan_title_loan_or_personal_loan": {
+      "precision": 0.23846437799926173,
+      "recall": 0.6235521235521235,
+      "f1-score": 0.34499332443257674,
+      "support": 2072.0
+    },
+    "prepaid_card": {
+      "precision": 0.24107142857142858,
+      "recall": 0.84375,
+      "f1-score": 0.375,
+      "support": 288.0
+    },
+    "student_loan": {
+      "precision": 0.7366438833868043,
+      "recall": 0.9091065587880874,
+      "f1-score": 0.8138388041300663,
+      "support": 5809.0
+    },
+    "vehicle_loan_or_lease": {
+      "precision": 0.3881467544684854,
+      "recall": 0.686979686979687,
+      "f1-score": 0.4960327001683097,
+      "support": 3003.0
+    },
+    "accuracy": 0.7795578220715819,
+    "macro avg": {
+      "precision": 0.5041901954708404,
+      "recall": 0.71893155665995,
+      "f1-score": 0.5442650180953532,
+      "support": 160795.0
+    },
+    "weighted avg": {
+      "precision": 0.83591187330173,
+      "recall": 0.7795578220715819,
+      "f1-score": 0.8009371357860524,
+      "support": 160795.0
+    }
+  },
+  "training_controls": {
+    "max_words": 30000,
+    "max_len": 250,
+    "embedding_dim": 128,
+    "class_weights_used": true,
+    "early_stopping_used": true
+  }
+}

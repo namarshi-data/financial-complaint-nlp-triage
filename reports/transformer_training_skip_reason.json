@@ -1,0 +1,7 @@
+{
+  "training_skipped": true,
+  "transformers_available": true,
+  "run_transformer_training": false,
+  "reason": "RUN_TRANSFORMER_TRAINING is set to False for a lightweight portfolio run.",
+  "action_to_train": "Install requirements-transformers.txt and set RUN_TRANSFORMER_TRAINING=True."
+}

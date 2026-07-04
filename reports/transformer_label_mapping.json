@@ -1,0 +1,34 @@
+{
+  "label2id": {
+    "bank_account": 0,
+    "consumer_loan": 1,
+    "credit_card_or_prepaid_card": 2,
+    "credit_reporting": 3,
+    "debt_collection": 4,
+    "money_transfer": 5,
+    "money_transfers": 6,
+    "mortgage": 7,
+    "other_financial_service": 8,
+    "payday_loan": 9,
+    "payday_loan_title_loan_or_personal_loan": 10,
+    "prepaid_card": 11,
+    "student_loan": 12,
+    "vehicle_loan_or_lease": 13
+  },
+  "id2label": {
+    "0": "bank_account",
+    "1": "consumer_loan",
+    "2": "credit_card_or_prepaid_card",
+    "3": "credit_reporting",
+    "4": "debt_collection",
+    "5": "money_transfer",
+    "6": "money_transfers",
+    "7": "mortgage",
+    "8": "other_financial_service",
+    "9": "payday_loan",
+    "10": "payday_loan_title_loan_or_personal_loan",
+    "11": "prepaid_card",
+    "12": "student_loan",
+    "13": "vehicle_loan_or_lease"
+  }
+}

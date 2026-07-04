@@ -1,0 +1,13 @@
+{
+  "model_checkpoint": "distilbert-base-uncased",
+  "max_length": 256,
+  "num_labels": 14,
+  "learning_rate": 2e-05,
+  "train_batch_size": 8,
+  "eval_batch_size": 8,
+  "epochs": 2,
+  "weight_decay": 0.01,
+  "metric_for_best_model": "macro_f1",
+  "run_transformer_training": true,
+  "transformers_available": true
+}

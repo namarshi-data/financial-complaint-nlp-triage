@@ -1,0 +1,8 @@
+{
+  "train_records": 2396,
+  "test_records": 600,
+  "num_labels": 14,
+  "label_mapping_path": "d:\\Banking and Finance\\Projects\\financial-complaint-analytics-nlp-agent\\reports\\transformer_label_mapping.json",
+  "stratified_split": true,
+  "random_state": 42
+}

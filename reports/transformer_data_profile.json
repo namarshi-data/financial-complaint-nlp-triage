@@ -1,0 +1,9 @@
+{
+  "records_used": 2996,
+  "label_count": 14,
+  "min_rows_per_class": 20,
+  "max_rows_cap": 3000,
+  "largest_class_share": 0.07142857142857142,
+  "median_word_count": 145.0,
+  "p95_word_count": 577.0
+}

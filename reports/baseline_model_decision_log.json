@@ -1,0 +1,19 @@
+{
+  "analytical_champion": "tfidf_linear_svc",
+  "deployment_demo_model": "tfidf_logistic_regression",
+  "selection_reason": {
+    "analytical_champion": "Highest macro F1 / weighted F1 among tested baseline models.",
+    "deployment_demo_model": "Transparent baseline with confidence-style outputs suitable for Streamlit and FastAPI demo."
+  },
+  "known_limitations": [
+    "Minority classes such as virtual_currency and other_financial_service require human review or label consolidation.",
+    "Accuracy should not be used alone because the complaint dataset is imbalanced.",
+    "Further evaluation is required before any production use."
+  ],
+  "next_steps": [
+    "Review confusion matrix for high-cost misclassification pairs.",
+    "Consider class weighting or rare-label consolidation.",
+    "Compare against LSTM/Attention and BERT/RoBERTa models.",
+    "Add confidence thresholds and human-review routing."
+  ]
+}

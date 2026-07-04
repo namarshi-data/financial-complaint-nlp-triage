@@ -1,0 +1,6 @@
+risk,business_impact,control
+Minority-class underperformance,Rare but important complaint types may be routed incorrectly.,"Macro F1, per-class recall, confusion matrix review, and human-review queue for low-confidence cases."
+Truncation of long complaint narratives,Important complaint details may be excluded from the model input.,"Token-length audit, MAX_LENGTH documentation, and error review for long narratives."
+Higher compute and latency,Model may be expensive or slow for API deployment.,Compare against TF-IDF/SVC baseline and document cost-benefit before promotion.
+Model drift,"Complaint language, products, and issue mix may change over time.","Monitor label distribution, confidence, error rate, and retraining triggers."
+Overreliance on model output,Incorrect classification may affect complaint handling workflow.,Keep model as decision support; require human review for high-risk or low-confidence cases.

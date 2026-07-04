@@ -1,0 +1,15 @@
+,bank_account,consumer_loan,credit_card_or_prepaid_card,credit_reporting,debt_collection,money_transfer,money_transfers,mortgage,other_financial_service,payday_loan,payday_loan_title_loan_or_personal_loan,prepaid_card,student_loan,vehicle_loan_or_lease
+bank_account,98,2,13,1,1,7,10,1,5,0,1,3,0,1
+consumer_loan,0,35,3,5,4,0,1,1,0,13,14,0,2,65
+credit_card_or_prepaid_card,6,3,97,2,6,1,2,3,4,0,3,10,1,5
+credit_reporting,0,1,6,112,11,0,0,1,1,0,2,0,5,4
+debt_collection,1,2,6,11,107,0,1,4,2,4,2,0,3,0
+money_transfer,14,0,5,2,1,85,27,0,3,1,2,2,1,0
+money_transfers,3,1,2,0,1,9,118,2,5,1,0,1,0,0
+mortgage,2,1,0,0,2,0,0,131,0,0,2,0,4,1
+other_financial_service,2,1,1,2,5,0,9,3,24,6,0,1,4,0
+payday_loan,1,2,2,1,15,0,1,2,1,97,18,0,3,0
+payday_loan_title_loan_or_personal_loan,2,11,3,5,5,0,1,1,1,29,73,0,2,9
+prepaid_card,3,0,7,0,1,0,5,0,0,0,0,127,0,0
+student_loan,0,0,0,2,3,0,0,1,5,1,3,0,126,1
+vehicle_loan_or_lease,1,13,4,5,3,0,1,1,0,0,8,0,0,107

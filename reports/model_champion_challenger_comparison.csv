@@ -1,0 +1,4 @@
+model,framework,accuracy,macro_f1,weighted_f1,role,decision
+TF-IDF Linear SVC,scikit-learn,0.835,0.546,0.838,Current deployment champion,Keep as champion because it has the strongest overall accuracy and weighted F1.
+LSTM + Attention,TensorFlow / Keras,0.78,0.544,0.801,Deep-learning challenger,"Useful benchmark, but not promoted because it does not materially beat Linear SVC."
+distilbert-base-uncased,PyTorch / Hugging Face,0.525,0.48404997082600465,0.4835487959164888,Transformer challenger,Do not promote from this run; requires tuning and class-level error review.

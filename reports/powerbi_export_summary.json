@@ -1,0 +1,124 @@
+{
+  "source_path": "d:\\Banking and Finance\\Projects\\financial-complaint-analytics-nlp-agent\\data\\raw\\complaints.csv",
+  "export_directory": "d:\\Banking and Finance\\Projects\\financial-complaint-analytics-nlp-agent\\data\\processed\\powerbi",
+  "exported_files": [
+    {
+      "file_name": "fact_complaints.csv",
+      "rows": 2326246,
+      "columns": 29,
+      "output_path": "d:\\Banking and Finance\\Projects\\financial-complaint-analytics-nlp-agent\\data\\processed\\powerbi\\fact_complaints.csv"
+    },
+    {
+      "file_name": "dim_date.csv",
+      "rows": 3625,
+      "columns": 7,
+      "output_path": "d:\\Banking and Finance\\Projects\\financial-complaint-analytics-nlp-agent\\data\\processed\\powerbi\\dim_date.csv"
+    },
+    {
+      "file_name": "dim_category.csv",
+      "rows": 15,
+      "columns": 2,
+      "output_path": "d:\\Banking and Finance\\Projects\\financial-complaint-analytics-nlp-agent\\data\\processed\\powerbi\\dim_category.csv"
+    },
+    {
+      "file_name": "dim_company.csv",
+      "rows": 6193,
+      "columns": 2,
+      "output_path": "d:\\Banking and Finance\\Projects\\financial-complaint-analytics-nlp-agent\\data\\processed\\powerbi\\dim_company.csv"
+    },
+    {
+      "file_name": "dim_state.csv",
+      "rows": 64,
+      "columns": 2,
+      "output_path": "d:\\Banking and Finance\\Projects\\financial-complaint-analytics-nlp-agent\\data\\processed\\powerbi\\dim_state.csv"
+    },
+    {
+      "file_name": "dim_response.csv",
+      "rows": 15,
+      "columns": 3,
+      "output_path": "d:\\Banking and Finance\\Projects\\financial-complaint-analytics-nlp-agent\\data\\processed\\powerbi\\dim_response.csv"
+    },
+    {
+      "file_name": "dim_channel.csv",
+      "rows": 6,
+      "columns": 2,
+      "output_path": "d:\\Banking and Finance\\Projects\\financial-complaint-analytics-nlp-agent\\data\\processed\\powerbi\\dim_channel.csv"
+    },
+    {
+      "file_name": "monthly_category_kpis.csv",
+      "rows": 1084,
+      "columns": 11,
+      "output_path": "d:\\Banking and Finance\\Projects\\financial-complaint-analytics-nlp-agent\\data\\processed\\powerbi\\monthly_category_kpis.csv"
+    },
+    {
+      "file_name": "monthly_overall_kpis.csv",
+      "rows": 120,
+      "columns": 9,
+      "output_path": "d:\\Banking and Finance\\Projects\\financial-complaint-analytics-nlp-agent\\data\\processed\\powerbi\\monthly_overall_kpis.csv"
+    },
+    {
+      "file_name": "company_category_summary.csv",
+      "rows": 14874,
+      "columns": 8,
+      "output_path": "d:\\Banking and Finance\\Projects\\financial-complaint-analytics-nlp-agent\\data\\processed\\powerbi\\company_category_summary.csv"
+    },
+    {
+      "file_name": "issue_summary.csv",
+      "rows": 253,
+      "columns": 7,
+      "output_path": "d:\\Banking and Finance\\Projects\\financial-complaint-analytics-nlp-agent\\data\\processed\\powerbi\\issue_summary.csv"
+    },
+    {
+      "file_name": "state_summary.csv",
+      "rows": 64,
+      "columns": 6,
+      "output_path": "d:\\Banking and Finance\\Projects\\financial-complaint-analytics-nlp-agent\\data\\processed\\powerbi\\state_summary.csv"
+    },
+    {
+      "file_name": "response_summary.csv",
+      "rows": 15,
+      "columns": 5,
+      "output_path": "d:\\Banking and Finance\\Projects\\financial-complaint-analytics-nlp-agent\\data\\processed\\powerbi\\response_summary.csv"
+    },
+    {
+      "file_name": "data_quality_summary.csv",
+      "rows": 6,
+      "columns": 5,
+      "output_path": "d:\\Banking and Finance\\Projects\\financial-complaint-analytics-nlp-agent\\data\\processed\\powerbi\\data_quality_summary.csv"
+    },
+    {
+      "file_name": "dashboard_treatment_plan.csv",
+      "rows": 6,
+      "columns": 5,
+      "output_path": "d:\\Banking and Finance\\Projects\\financial-complaint-analytics-nlp-agent\\data\\processed\\powerbi\\dashboard_treatment_plan.csv"
+    },
+    {
+      "file_name": "dashboard_mapping.csv",
+      "rows": 6,
+      "columns": 4,
+      "output_path": "d:\\Banking and Finance\\Projects\\financial-complaint-analytics-nlp-agent\\data\\processed\\powerbi\\dashboard_mapping.csv"
+    },
+    {
+      "file_name": "model_monitoring_summary.csv",
+      "rows": 4,
+      "columns": 6,
+      "output_path": "d:\\Banking and Finance\\Projects\\financial-complaint-analytics-nlp-agent\\data\\processed\\powerbi\\model_monitoring_summary.csv"
+    },
+    {
+      "file_name": "rag_monitoring_summary.csv",
+      "rows": 3,
+      "columns": 3,
+      "output_path": "d:\\Banking and Finance\\Projects\\financial-complaint-analytics-nlp-agent\\data\\processed\\powerbi\\rag_monitoring_summary.csv"
+    }
+  ],
+  "fact_profile": {
+    "rows": 2326246,
+    "unique_complaint_ids": 2326246,
+    "date_min": "2011-12-01 00:00:00",
+    "date_max": "2021-11-02 00:00:00",
+    "narrative_coverage": 0.34561649971671093,
+    "missing_state_rate": 0.017335655816280823,
+    "timely_response_rate": 0.9810058781401451,
+    "human_review_rate": 0.23898590260875247
+  }
+}

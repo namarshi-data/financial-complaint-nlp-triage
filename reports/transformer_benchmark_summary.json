@@ -1,0 +1,38 @@
+{
+  "model": "distilbert-base-uncased",
+  "training_completed": true,
+  "training_environment": {
+    "framework": "PyTorch / Hugging Face Transformers",
+    "gpu_available": true,
+    "gpu_name": "NVIDIA GeForce RTX 2070",
+    "torch_version": "2.12.1+cu126"
+  },
+  "data": {
+    "train_records": 2396,
+    "test_records": 600,
+    "num_labels": 14,
+    "balanced_local_experiment": true
+  },
+  "tokenization_controls": {
+    "model_checkpoint": "distilbert-base-uncased",
+    "max_length": 256,
+    "sample_size": 500,
+    "median_token_length": 173.0,
+    "p95_token_length": 688.2499999999998,
+    "share_exceeding_max_length": 0.314,
+    "truncation_used": true,
+    "padding": "max_length",
+    "business_interpretation": "Long narratives are common. Truncation is controlled and documented; long-text errors should be reviewed before production deployment."
+  },
+  "metrics": {
+    "eval_loss": 1.4929113388061523,
+    "eval_accuracy": 0.525,
+    "eval_macro_f1": 0.48404997082600465,
+    "eval_weighted_f1": 0.4835487959164888,
+    "eval_runtime": 7.123,
+    "eval_samples_per_second": 84.234,
+    "eval_steps_per_second": 10.529,
+    "epoch": 2.0
+  },
+  "model_decision": "Keep as challenger model. Do not promote over TF-IDF Linear SVC unless future tuning improves macro F1, weighted F1, minority-class recall, and operational cost/latency."
+}

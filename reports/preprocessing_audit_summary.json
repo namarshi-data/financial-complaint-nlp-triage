@@ -1,0 +1,15 @@
+{
+  "source_path": "d:\\Banking and Finance\\Projects\\financial-complaint-analytics-nlp-agent\\data\\raw\\complaints.csv",
+  "raw_rows": 2326246,
+  "training_candidate_rows": 805333,
+  "model_ready_rows": 803989,
+  "training_coverage": 0.34619425460591874,
+  "unique_labels": 15,
+  "median_word_count": 119.0,
+  "p95_word_count": 546.0,
+  "leakage_controls": [
+    "Post-handling response outcome fields excluded from category prediction features.",
+    "Timely response and consumer disputed fields reserved for reporting/risk monitoring.",
+    "Complaint identifier preserved for audit and drill-through where available."
+  ]
+}

@@ -13,18 +13,44 @@ When risk is high, recommend human escalation.
 """.strip()
 
 
-def _template_response(category: str, priority: str, retrieved_policies: Iterable[str]) -> str:
-    policy_summary = "\n".join(f"- {p[:220]}" for p in retrieved_policies) or "- No policy retrieved."
-    return f"""Thank you for contacting us. I understand your concern regarding your {category.replace('_', ' ')} complaint.
+def _template_response(category: str, priority: str, retrieved_policies: list[str]) -> str:
+    """
+    Local fallback response used when Azure OpenAI is not configured.
+
+    This version does not truncate policy guidance.
+    It keeps full retrieved policy text for analyst review.
+    """
+
+    clean_policies = []
+
+    for policy in retrieved_policies[:3]:
+        policy_text = str(policy).strip()
+
+        if not policy_text:
+            continue
+
+        clean_policies.append(f"- {policy_text}")
+
+    if clean_policies:
+        policy_guidance = "\n".join(clean_policies)
+    else:
+        policy_guidance = "- No specific policy guidance was retrieved for this complaint."
+
+    response = f"""
+Thank you for contacting us. I understand your concern regarding your {category.lower()} complaint.
 
 Based on the information provided, this case is currently classified as **{priority} priority** and should be reviewed according to the applicable complaint-handling procedure.
 
 Relevant policy guidance considered:
-{policy_summary}
 
-Recommended next step: verify the customer account details, review supporting documentation, confirm the applicable policy, and escalate to a human specialist if the complaint involves fraud, credit reporting harm, legal risk, or potential SLA breach.
+{policy_guidance}
 
-Please note: this draft is for analyst review and should not be sent without confirming the facts of the case."""
+Recommended next step: verify the customer account details, review supporting documentation, confirm the applicable policy, and escalate to a human specialist if the complaint involves fraud, credit reporting harm, legal risk, or a potential SLA breach.
+
+Please note: this draft is for analyst review and should not be sent without confirming the facts of the case.
+"""
+
+    return response.strip()
 
 
 def generate_response(category: str, priority: str, complaint_text: str, retrieved_policies: list[str]) -> str:

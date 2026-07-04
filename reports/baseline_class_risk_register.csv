@@ -1,0 +1,16 @@
+label,precision,recall,f1_score,support,risk_level,recommended_treatment
+vehicle_loan_or_lease,0.46515004840271057,0.64002664002664,0.5387526278906798,3003,Medium,Moderate performance. Monitor errors and compare against LSTM/BERT models.
+virtual_currency,0.0,0.0,0.0,3,High,"Rare class. Route to human review, collect more examples, or consider label consolidation."
+other_financial_service,0.14285714285714285,0.034482758620689655,0.05555555555555555,58,High,"Rare class. Route to human review, collect more examples, or consider label consolidation."
+consumer_loan,0.2723422278695468,0.3402116402116402,0.3025170548106328,1890,High,Weak class-level performance. Review confusion pairs and add human-review threshold.
+payday_loan,0.3321917808219178,0.27873563218390807,0.303125,348,High,Weak class-level performance. Review confusion pairs and add human-review threshold.
+money_transfers,0.4148936170212766,0.2608695652173913,0.3203285420944558,299,High,Weak class-level performance. Review confusion pairs and add human-review threshold.
+payday_loan_title_loan_or_personal_loan,0.37151921043355657,0.5086872586872587,0.42941535954369525,2072,High,Weak class-level performance. Review confusion pairs and add human-review threshold.
+prepaid_card,0.4980237154150198,0.4375,0.4658040665434381,288,High,Weak class-level performance. Review confusion pairs and add human-review threshold.
+money_transfer,0.6687620889748549,0.7493904091032241,0.7067842085090073,3691,Controlled,Acceptable baseline performance. Continue monitoring for drift and business impact.
+credit_card_or_prepaid_card,0.7702410939186758,0.8083968024170706,0.788857836061546,15887,Controlled,Acceptable baseline performance. Continue monitoring for drift and business impact.
+bank_account,0.7758730158730158,0.8202915228231684,0.797464224117839,10428,Controlled,Acceptable baseline performance. Continue monitoring for drift and business impact.
+debt_collection,0.829271458705176,0.8168131692504395,0.8229951690821256,31285,Controlled,Acceptable baseline performance. Continue monitoring for drift and business impact.
+student_loan,0.8045007032348804,0.8862110518161473,0.8433813892529489,5809,Controlled,Acceptable baseline performance. Continue monitoring for drift and business impact.
+credit_reporting,0.9309920573119452,0.8681741605669804,0.8984864653630529,68856,Controlled,Acceptable baseline performance. Continue monitoring for drift and business impact.
+mortgage,0.8977780322987058,0.9286772110656951,0.9129662522202486,16881,Controlled,Acceptable baseline performance. Continue monitoring for drift and business impact.

@@ -1,0 +1,2 @@
+experiment_id,model_checkpoint,accuracy,macro_f1,weighted_f1,macro_f1_delta_vs_baseline,weighted_f1_delta_vs_baseline,recommendation
+distilbert_len384_weighted,distilbert-base-uncased,0.6981723237597911,0.6793032664351539,0.6898867560013062,0.1333032664351539,-0.14811324399869374,Keep as challenger; do not promote yet

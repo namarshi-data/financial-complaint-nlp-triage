@@ -1,0 +1,29 @@
+{
+  "notebook": "04_lstm_attention.ipynb",
+  "purpose": "Compare RNN, LSTM, and LSTM + Attention models against the baseline NLP models.",
+  "training_enabled": true,
+  "tensorflow_available": true,
+  "planned_controls": {
+    "max_words": 30000,
+    "max_len": 250,
+    "embedding_dim": 128,
+    "class_weights": "prepared when TensorFlow is available",
+    "early_stopping": "planned for training runs",
+    "primary_metric": "macro_f1",
+    "secondary_metrics": [
+      "weighted_f1",
+      "per_class_recall",
+      "confusion_matrix"
+    ]
+  },
+  "baseline_handoff": {
+    "baseline_champion": "tfidf_linear_svc",
+    "deployment_baseline": "tfidf_logistic_regression",
+    "decision_rule": "Adopt deep learning only if it improves macro F1, minority-class recall, or interpretability enough to justify added complexity."
+  },
+  "governance_notes": [
+    "Attention weights are directional interpretation aids, not final causal explanations.",
+    "High-risk, rare-label, and low-confidence cases should remain subject to human review.",
+    "Deep learning artifacts should be versioned and monitored before production use."
+  ]
+}

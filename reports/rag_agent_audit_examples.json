@@ -1,0 +1,109 @@
+[
+  {
+    "audit_timestamp_utc":"2026-07-04T04:26:08.241492+00:00",
+    "scenario_id":"fraud_bank_account",
+    "complaint_text_preview":"There are unauthorized transactions on my bank account. I did not make these purchases and I am worried someone has access to my account.",
+    "expected_category":"bank_account",
+    "predicted_category":"bank_account",
+    "model_confidence":null,
+    "prediction_source":"fallback_after_prediction_error: FileNotFoundError",
+    "priority":"High",
+    "priority_score":55,
+    "human_review_required":true,
+    "top_policy_source":"fraud_and_identity_theft_policy.md",
+    "top_policy_score":0.2894,
+    "retrieved_policy_sources":[
+      "credit_reporting_policy.md",
+      "debt_collection_policy.md",
+      "fraud_and_identity_theft_policy.md"
+    ],
+    "retrieval_backend":"tfidf",
+    "draft_response_status":"generated_for_analyst_review",
+    "final_action":"Human review required before response"
+  },
+  {
+    "audit_timestamp_utc":"2026-07-04T04:26:08.242490+00:00",
+    "scenario_id":"credit_reporting",
+    "complaint_text_preview":"My credit report shows an account that does not belong to me. I disputed it before but the incorrect information is still appearing.",
+    "expected_category":"credit_reporting",
+    "predicted_category":"credit_reporting",
+    "model_confidence":null,
+    "prediction_source":"fallback_after_prediction_error: FileNotFoundError",
+    "priority":"Low",
+    "priority_score":30,
+    "human_review_required":true,
+    "top_policy_source":"credit_reporting_policy.md",
+    "top_policy_score":0.3094,
+    "retrieved_policy_sources":[
+      "credit_reporting_policy.md",
+      "fraud_and_identity_theft_policy.md"
+    ],
+    "retrieval_backend":"tfidf",
+    "draft_response_status":"generated_for_analyst_review",
+    "final_action":"Human review required before response"
+  },
+  {
+    "audit_timestamp_utc":"2026-07-04T04:26:08.243489+00:00",
+    "scenario_id":"mortgage_servicing",
+    "complaint_text_preview":"My mortgage servicer applied my payment incorrectly and now they are showing my account as late even though I paid before the due date.",
+    "expected_category":"mortgage",
+    "predicted_category":"mortgage",
+    "model_confidence":null,
+    "prediction_source":"fallback_after_prediction_error: FileNotFoundError",
+    "priority":"Low",
+    "priority_score":30,
+    "human_review_required":true,
+    "top_policy_source":"mortgage_servicing_policy.md",
+    "top_policy_score":0.2113,
+    "retrieved_policy_sources":[
+      "fraud_and_identity_theft_policy.md",
+      "mortgage_servicing_policy.md"
+    ],
+    "retrieval_backend":"tfidf",
+    "draft_response_status":"generated_for_analyst_review",
+    "final_action":"Human review required before response"
+  },
+  {
+    "audit_timestamp_utc":"2026-07-04T04:26:08.244489+00:00",
+    "scenario_id":"debt_collection",
+    "complaint_text_preview":"A debt collector keeps calling me about a debt I do not recognize. I asked for validation but they continue to contact me several times a day.",
+    "expected_category":"debt_collection",
+    "predicted_category":"debt_collection",
+    "model_confidence":null,
+    "prediction_source":"fallback_after_prediction_error: FileNotFoundError",
+    "priority":"Low",
+    "priority_score":30,
+    "human_review_required":true,
+    "top_policy_source":"debt_collection_policy.md",
+    "top_policy_score":0.4271,
+    "retrieved_policy_sources":[
+      "complaint_triage_policy.md",
+      "debt_collection_policy.md"
+    ],
+    "retrieval_backend":"tfidf",
+    "draft_response_status":"generated_for_analyst_review",
+    "final_action":"Human review required before response"
+  },
+  {
+    "audit_timestamp_utc":"2026-07-04T04:26:08.245489+00:00",
+    "scenario_id":"account_access",
+    "complaint_text_preview":"I cannot access my checking account online and customer support has not resolved the login issue. I need access to pay bills today.",
+    "expected_category":"bank_account",
+    "predicted_category":"bank_account",
+    "model_confidence":null,
+    "prediction_source":"fallback_after_prediction_error: FileNotFoundError",
+    "priority":"Low",
+    "priority_score":20,
+    "human_review_required":true,
+    "top_policy_source":"credit_reporting_policy.md",
+    "top_policy_score":0.1706,
+    "retrieved_policy_sources":[
+      "complaint_triage_policy.md",
+      "credit_reporting_policy.md",
+      "fraud_and_identity_theft_policy.md"
+    ],
+    "retrieval_backend":"tfidf",
+    "draft_response_status":"generated_for_analyst_review",
+    "final_action":"Human review required before response"
+  }
+]

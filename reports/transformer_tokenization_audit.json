@@ -1,0 +1,11 @@
+{
+  "model_checkpoint": "distilbert-base-uncased",
+  "max_length": 256,
+  "sample_size": 500,
+  "median_token_length": 173.0,
+  "p95_token_length": 688.2499999999998,
+  "share_exceeding_max_length": 0.314,
+  "truncation_used": true,
+  "padding": "max_length",
+  "business_interpretation": "Long narratives are common. Truncation is controlled and documented; long-text errors should be reviewed before production deployment."
+}
