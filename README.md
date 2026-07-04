@@ -49,7 +49,7 @@ The final project produces three business-facing outputs:
 
 This repository is intentionally positioned for roles such as:
 
-- Data Analyst — Banking / Financial Services
+- Data Analyst - Banking / Financial Services
 - Business Intelligence Analyst
 - Risk Analyst
 - Fraud Analytics Analyst
