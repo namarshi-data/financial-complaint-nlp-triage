@@ -1,10 +1,19 @@
+# Optional notebook / model-analysis environment
+# Purpose: professional EDA, baseline modeling, explainability experiments,
+# and notebook execution on top of the main app dependencies.
+#
+# Deep-learning frameworks are intentionally separated:
+# - requirements-tf210-gpu.txt for TensorFlow GPU LSTM/Attention
+# - requirements-transformers-gpu.txt for PyTorch Transformer GPU experiments
+
 -r requirements.txt
-torch>=2.2.0
-transformers>=4.40.0
-datasets>=2.18.0
-evaluate>=0.4.1
-accelerate>=0.28.0
-tensorflow>=2.15.0
-keras>=2.15.0
-imbalanced-learn>=0.12.0
-shap>=0.44.0
+
+# Notebook workflow
+ipykernel>=6.29.0,<7.0.0
+jupyter>=1.0.0,<2.0.0
+jupyterlab>=4.0.0,<5.0.0
+tqdm>=4.66.0,<5.0.0
+
+# Optional model-analysis utilities
+imbalanced-learn>=0.12.0,<0.14.0
+shap>=0.44.0,<0.50.0

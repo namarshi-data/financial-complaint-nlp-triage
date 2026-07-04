@@ -1,0 +1,30 @@
+# Normalize text files for cross-platform GitHub projects
+* text=auto eol=lf
+
+# Source code and documentation
+*.py text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.toml text eol=lf
+*.env.example text eol=lf
+*.ipynb text eol=lf
+
+# Data exports
+*.csv text eol=lf
+
+# Binary files
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.pdf binary
+*.pbix binary
+*.xlsx binary
+*.xls binary
+*.zip binary
+*.joblib binary
+*.pkl binary
+*.index binary

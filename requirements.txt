@@ -1,15 +1,34 @@
-pandas>=2.1.0
-numpy>=1.26.0
-scikit-learn>=1.4.0
-joblib>=1.3.0
-pyyaml>=6.0.1
-python-dotenv>=1.0.0
-pydantic>=2.6.0
-fastapi>=0.110.0
-uvicorn>=0.27.0
-streamlit>=1.32.0
-plotly>=5.18.0
-openai>=1.30.0
-faiss-cpu>=1.8.0
-sentence-transformers>=2.6.0
-pytest>=8.0.0
+# Main application environment
+# Purpose: stable local demo for Streamlit, FastAPI, baseline ML, TF-IDF RAG,
+# Power BI exports, and tests.
+#
+# Recommended Python: 3.10 or 3.11
+# Keep deep-learning frameworks out of this file to avoid dependency conflicts.
+
+# Core data processing
+pandas>=2.1.0,<3.0.0
+numpy>=1.26.0,<2.0.0
+
+# Classical machine learning
+scikit-learn>=1.4.0,<2.0.0
+joblib>=1.3.0,<2.0.0
+
+# Configuration and environment
+pyyaml>=6.0.1,<7.0.0
+python-dotenv>=1.0.0,<2.0.0
+
+# API layer
+pydantic>=2.6.0,<3.0.0
+fastapi>=0.110.0,<1.0.0
+uvicorn[standard]>=0.27.0,<1.0.0
+
+# App and visualization
+streamlit>=1.32.0,<2.0.0
+plotly>=5.18.0,<6.0.0
+matplotlib>=3.8.0,<4.0.0
+
+# Azure OpenAI / response agent
+openai>=1.30.0,<2.0.0
+
+# Testing
+pytest>=8.0.0,<9.0.0
