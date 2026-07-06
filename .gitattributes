@@ -28,3 +28,5 @@
 *.joblib binary
 *.pkl binary
 *.index binary
+
+*.ipynb linguist-documentation
