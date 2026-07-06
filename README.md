@@ -1,6 +1,6 @@
 # Financial Complaint Analytics NLP Agent
 
-End-to-end financial services NLP project for complaint classification, escalation risk scoring, RAG policy retrieval, analyst-review response drafting, FastAPI serving, Streamlit demo, and Power BI-ready reporting.
+> End-to-end financial services NLP project for complaint classification, escalation risk scoring, RAG policy retrieval, analyst-review response drafting, FastAPI serving, Streamlit demo, and Power BI-ready reporting.
 
 ![Python](https://img.shields.io/badge/Python-3.10%2F3.11-blue)
 ![FastAPI](https://img.shields.io/badge/API-FastAPI-green)
