@@ -36,8 +36,10 @@ def _template_response(category: str, priority: str, retrieved_policies: list[st
     else:
         policy_guidance = "- No specific policy guidance was retrieved for this complaint."
 
+    category_label = category.replace("_", " ").lower()
+
     response = f"""
-Thank you for contacting us. I understand your concern regarding your {category.lower()} complaint.
+Thank you for contacting us. I understand your concern regarding your {category_label} complaint.
 
 Based on the information provided, this case is currently classified as **{priority} priority** and should be reviewed according to the applicable complaint-handling procedure.
 

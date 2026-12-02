@@ -1,223 +1,127 @@
-# System Architecture: Financial Complaint Intelligence & Resolution Agent
+# System Architecture
 
 ## Summary
 
-This project implements an end-to-end complaint intelligence workflow for financial services. It converts unstructured customer complaint narratives into structured outputs that can support triage, risk monitoring, analyst review, API integration, and Power BI reporting.
-
-The architecture is intentionally designed to demonstrate the skills commonly requested in Canadian finance and banking analytics roles: Python, data validation, NLP, machine learning, Power BI-ready reporting, API deployment, Azure/OpenAI readiness, governance, and human-in-the-loop risk controls.
+The project turns free-text financial complaints into structured outputs for triage: a product category, a priority score with a human-review flag, relevant complaint-handling guidance and a draft reply for an analyst to approve. The same workflow is available in a Streamlit app and through a FastAPI endpoint, and notebook 07 exports Power BI-ready tables for reporting.
 
 ---
 
-## Business Objective
+## Business objective
 
-Financial institutions receive high volumes of customer complaints across products such as credit reporting, credit cards, bank accounts, mortgages, loans, and debt collection. A complaint operations or risk analytics team needs to identify:
+A complaint operations or risk analytics team needs to know, for each complaint:
 
-- complaint category
-- escalation priority
-- potential operational or regulatory risk
-- relevant complaint-handling policy guidance
-- whether a human analyst must review the case
-- structured outputs for reporting and monitoring
-
-This project simulates that workflow using a deployable analytics architecture.
+- which product team should handle it
+- how urgently it needs attention
+- whether a person must review it before anything is sent
+- which internal guidance applies
+- how volumes, timeliness and categories are trending
 
 ---
 
-## High-Level Architecture
+## Request flow
 
 ```mermaid
 flowchart LR
-    A[Raw Complaint Data] --> B[Data Validation & Cleaning]
-    B --> C[Text Preprocessing]
-    C --> D[Complaint Classification Model]
-    D --> E[Priority & Escalation Scoring]
-    E --> F[RAG Policy Retrieval]
-    F --> G[Analyst-Review Draft Response]
-    G --> H[Streamlit App]
-    G --> I[FastAPI Endpoint]
-    E --> J[Power BI Export Tables]
-    J --> K[Power BI Risk Dashboard]
+    A["Complaint text"] --> B["Clean text<br/>(redaction tokens, whitespace)"]
+    B --> C["Classify<br/>(TF-IDF + logistic regression)"]
+    C --> D["Priority rules and<br/>human-review flag"]
+    D --> E["Retrieve policy guidance<br/>(TF-IDF over 5 policies)"]
+    E --> F["Draft reply for analyst review<br/>(template, or Azure OpenAI if configured)"]
+    F --> G["Streamlit app /<br/>FastAPI /predict"]
 ```
 
----
-
-## Architecture Layers
-
-| Layer | What it does | Project evidence | Recruiter signal |
-|---|---|---|---|
-| Data ingestion | Loads CFPB-style financial complaint data and validates required columns | raw/sample data pipeline | Data preparation and pipeline thinking |
-| Data validation | Checks required fields, narrative availability, complaint IDs, and reporting assumptions | validation utilities and governance notes | Data quality mindset |
-| Text preprocessing | Normalizes narratives, labels, whitespace, and train/test input | preprocessing functions | NLP readiness |
-| Classification model | Predicts financial complaint category from narrative text | TF-IDF Logistic Regression baseline; RNN/LSTM/BERT-ready structure | Machine learning and NLP |
-| Priority scoring | Scores Low, Medium, High, or Critical risk based on category, confidence, and risk language | `score_priority` logic | Risk analytics and business rules |
-| RAG retrieval | Retrieves policy guidance from complaint-handling knowledge base | TF-IDF/FAISS-ready retrieval layer | GenAI and explainability |
-| Response agent | Creates analyst-reviewable response draft using category, priority, and policy context | Azure OpenAI-ready response agent with fallback template | Human-in-the-loop automation |
-| Application layer | Allows analysts to test a complaint through a Streamlit interface | Streamlit app | Portfolio demo and stakeholder communication |
-| API layer | Exposes `/health` and `/predict` endpoints for integration | FastAPI backend | Deployment and system integration |
-| BI layer | Exports complaint analytics tables for Power BI | Power BI CSV export script and dashboard PDF | Business intelligence and reporting |
+Reporting runs separately: notebook 07 reads the full CFPB extract and writes Power BI tables.
 
 ---
 
-## Detailed Processing Flow
+## Components
 
-### 1. Data Ingestion
-
-The data ingestion layer reads complaint records with fields such as complaint narrative, product category, issue, company, response outcome, timely response flag, date received, state, and complaint ID.
-
-Key controls:
-
-- validate required columns
-- exclude unusable text records from model training
-- preserve complaint ID for traceability
-- separate raw, processed, model, and reporting outputs
-
----
-
-### 2. Text Preprocessing
-
-The preprocessing layer prepares narrative text for modeling.
-
-Typical steps:
-
-- remove excessive whitespace
-- normalize labels
-- clean redaction tokens
-- handle missing narratives
-- create train/test split
-- prepare text and label arrays for modeling
-
-This is important because complaint narratives are unstructured and can contain noise, redactions, inconsistent wording, and sensitive information.
+| Layer | What it does | Where |
+|---|---|---|
+| Ingestion | Loads CFPB complaint records and checks required columns | `src/complaint_ai/data/ingest.py`, `schema.py` |
+| Text preparation | Removes CFPB redaction tokens and bracketed amounts, normalizes whitespace, maps product names to labels | `src/complaint_ai/data/preprocess.py` |
+| Classification | TF-IDF features with logistic regression; returns the label, confidence and top five classes | `src/complaint_ai/models/predict.py`, `models/baseline_tfidf_logreg.joblib` |
+| Priority scoring | Keyword, category, confidence and length rules produce a 0–100 score, a Low/Medium/High/Critical band and a review flag | `src/complaint_ai/agents/priority.py` |
+| Policy retrieval | TF-IDF search over paragraphs of five demo policy documents; sentence-transformer embeddings with FAISS are optional | `src/complaint_ai/rag/` |
+| Reply drafting | Template reply using category, priority and retrieved guidance; Azure OpenAI is used only when credentials are set | `src/complaint_ai/agents/response_agent.py` |
+| App | Analyst interface for one complaint at a time | `app/streamlit_app.py` |
+| API | `GET /health` and `POST /predict` | `api/main.py` |
+| Reporting | Star-schema exports for Power BI | `notebooks/07_powerbi_export_tables.ipynb`, `scripts/export_powerbi_tables.py` |
 
 ---
 
-### 3. Model Layer
+## Models
 
-The project supports a model maturity path:
-
-| Model | Purpose |
+| Model | Status |
 |---|---|
-| TF-IDF + Logistic Regression | Transparent and fast baseline for local demo |
-| RNN | Sequence-model foundation |
-| LSTM | Better handling of long text dependencies |
-| LSTM + Attention | More interpretable sequence model |
-| BERT / RoBERTa | Transformer-based benchmark path |
+| TF-IDF + linear SVC | Best scores on the 160,798-complaint test set (accuracy 0.835, weighted F1 0.838) |
+| TF-IDF + logistic regression | Served by the app and API, because the review rule needs a confidence score (accuracy 0.809) |
+| TF-IDF + naive Bayes | Baseline |
+| LSTM + attention | Benchmark on the same test set (accuracy 0.780); not promoted |
+| DistilBERT (384 tokens, class-weighted) | Trained and tested on small balanced samples; not yet comparable with the models above |
 
-The baseline model is used for local demonstration because it is fast, stable, and easy to explain in interviews. The deep learning and transformer structure shows how the solution can evolve into a stronger NLP project.
+Details and per-class results: [model card](model_card.md).
 
 ---
 
-### 4. Priority and Escalation Scoring
+## Priority scoring
 
-The priority layer combines:
+Scores start at 20 and are capped at 100.
 
-- predicted complaint category
-- model confidence
-- complaint keywords
-- fraud/identity/legal/escalation language
-- product risk signals
+| Signal | Points |
+|---|---:|
+| Critical keyword (fraud, identity theft, unauthorized, foreclosure, lawsuit, garnishment, eviction, bankruptcy, discrimination) | +35 |
+| High-risk keyword (credit score, collections, harassment, late fee, incorrect report, closed account, chargeback, escalation) | +20 |
+| Regulatory-sensitive category (mortgage, debt collection, credit reporting) | +10 |
+| Model confidence below 0.45 | +15 |
+| Narrative longer than 250 words | +5 |
+
+75 or more is Critical, 55 or more is High, 35 or more is Medium. High and Critical cases, and any prediction below 0.45 confidence, require human review.
 
 Example output:
 
 ```json
 {
-  "priority": "High",
-  "score": 80,
+  "priority": "Critical",
+  "score": 85,
   "reasons": [
-    "Fraud or unauthorized transaction language detected",
-    "Complaint category has elevated operational risk"
-  ]
+    "Critical keyword detected: fraud",
+    "High-risk keyword detected: credit score",
+    "Regulatory-sensitive category: credit_reporting"
+  ],
+  "human_review_required": true
 }
 ```
 
-This is a strong finance analytics feature because it connects machine learning with operational decision support.
+The rules have not yet been validated against an outcome. On the 1,000-complaint sample they flag 36% of complaints for review, and complaints rated Critical ended in relief no more often than those rated Low.
 
 ---
 
-### 5. RAG Policy Retrieval
+## Controls in place
 
-The retrieval layer searches complaint-handling guidance from the policy knowledge base.
-
-The local version supports lightweight TF-IDF retrieval. The project is also structured for FAISS and SentenceTransformer retrieval when the environment supports it.
-
-RAG is used to reduce free-form generation risk by grounding the draft response in relevant policy guidance.
-
----
-
-### 6. Response Agent
-
-The response agent creates an internal draft for analyst review. It is not positioned as an automatic customer-facing response engine.
-
-Design principles:
-
-- include complaint category
-- include priority
-- include retrieved policy context
-- include recommended next step
-- include human-review disclaimer
-- avoid final decisions without analyst approval
-
-This human-in-the-loop design is important for financial-services governance.
-
----
-
-### 7. Serving and Integration
-
-The project includes two serving layers.
-
-| Interface | Purpose |
+| Area | Control |
 |---|---|
-| Streamlit | Business-facing demo for analysts, recruiters, and stakeholders |
-| FastAPI | Backend endpoint for system integration and Swagger testing |
+| Secrets | Azure credentials load from `.env`; `.env.example` lists the keys |
+| Human review | Every draft is labelled for analyst review; nothing is sent automatically |
+| Grounding | Drafts include the retrieved guidance; the LLM system prompt forbids promising refunds, corrections or legal outcomes |
+| Leakage | Company response, timeliness and dispute fields are excluded from classification features |
+| Testing | Unit tests for cleaning, label mapping and priority scoring run in GitHub Actions |
 
-Main API endpoints:
+## What production would add
 
-- `GET /health`
-- `POST /predict`
-
----
-
-### 8. Reporting Layer
-
-The reporting layer exports Power BI-ready tables for complaint monitoring.
-
-Example reporting outputs:
-
-- complaint volume trend
-- top complaint categories
-- high-risk complaint rate
-- late response complaints
-- company concentration
-- category/issue drill-down
-- data quality and governance summary
-- AI-assisted high-risk drivers
-
----
-
-## Production Considerations
-
-A production version would require stronger controls before customer or regulatory use.
-
-| Area | Production control |
+| Area | Control |
 |---|---|
-| Secrets | Store Azure/OpenAI keys in Azure Key Vault or another secret manager |
-| PII | Redact sensitive information before LLM calls |
-| Model governance | Version model artifacts, training data, and model metrics |
-| RAG governance | Version policy documents and retrieval index |
-| Auditability | Log model version, policy version, prediction, confidence, retrieved passages, and final analyst action |
-| Human review | Require analyst approval before any customer-facing response |
-| Monitoring | Track drift, confidence distribution, category mix, latency, and error rate |
-| Security | Use environment variables, access controls, private storage, and API authentication |
+| PII | Redaction beyond the CFPB's own masking before any LLM call |
+| Audit | Log model version, policy version, prediction, confidence, retrieved passages and the analyst's final action |
+| Monitoring | Category mix, confidence distribution, drift, latency and error rate |
+| Security | API authentication, access control and a secrets manager |
+| Case management | Integration with a real review queue instead of the demo app |
 
 ---
 
 ## Limitations
 
-This is a portfolio project and should not be treated as a production complaint-handling system without further validation.
-
-Current limitations:
-
-- local demo uses a baseline model for speed
-- policy documents are simplified
-- human review is simulated, not integrated with a case-management system
-- fairness, drift, and calibration monitoring would need deeper implementation
-- production security and authentication are not fully implemented
+- The policy documents are short demo policies, not a real institution's procedures.
+- Human review is shown in the app, not connected to a case-management system.
+- The priority rules are untested against outcomes.
+- The DistilBERT results are not comparable with the full-data models.

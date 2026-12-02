@@ -1,4 +1,6 @@
-from complaint_ai.data.preprocess import clean_text, normalize_label
+import pandas as pd
+
+from complaint_ai.data.preprocess import clean_text, normalize_label, prepare_text_classification_frame
 from complaint_ai.agents.priority import score_priority
 
 
@@ -12,6 +14,26 @@ def test_clean_text_removes_redactions():
 def test_normalize_label_credit_reporting():
     label = "Credit reporting, credit repair services, or other personal consumer reports"
     assert normalize_label(label) == "credit_reporting"
+
+
+def test_retired_product_names_map_to_current_labels():
+    assert normalize_label("Money transfers") == "money_transfer"
+    assert normalize_label("Virtual currency") == "money_transfer"
+    assert normalize_label("Prepaid card") == "credit_card_or_prepaid_card"
+    assert normalize_label("Payday loan") == "payday_loan_title_loan_or_personal_loan"
+
+
+def test_retired_consumer_loan_uses_sub_product():
+    narrative = "The lender added charges I never agreed to and will not explain the balance on my loan."
+    df = pd.DataFrame(
+        {
+            "Consumer complaint narrative": [narrative, narrative],
+            "Product": ["Consumer Loan", "Consumer Loan"],
+            "Sub-product": ["Vehicle loan", "Installment loan"],
+        }
+    )
+    labels = prepare_text_classification_frame(df)["label_clean"].tolist()
+    assert labels == ["vehicle_loan_or_lease", "payday_loan_title_loan_or_personal_loan"]
 
 
 def test_priority_detects_fraud():

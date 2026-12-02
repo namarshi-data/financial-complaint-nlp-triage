@@ -34,7 +34,7 @@
 | **DistilBERT's higher macro F1 isn't a like-for-like result.** It scored 0.679 on a balanced test set of 1,915 complaints (143 per class), while the SVC scored 0.546 on 160,798 complaints in their natural mix. On recall, which doesn't depend on the test mix, DistilBERT is lower on all five largest categories (89% of volume), for example 78% vs 87% on credit reporting. Its gains come mainly from the retired labels. | The SVC stays champion. DistilBERT can be considered for promotion only after it is scored on the same 160,798-complaint test set. |
 | **The best model isn't the one the app serves.** The linear SVC leads on accuracy (83.5% vs 80.9%), but its macro F1 is only 0.001 higher than logistic regression's, and it doesn't output probabilities. | The app and API serve logistic regression, because the human-review rule sends anything below 0.45 confidence to an analyst. That trades 2.6 points of accuracy for a usable confidence signal. Calibrating the SVC would remove the trade. |
 | **The priority score hasn't yet been tied to an outcome.** Applied to the 1,000-complaint sample, the keyword and category rules flag 36% of complaints for human review. Complaints rated Critical ended in monetary or non-monetary relief no more often (15%) than those rated Low (17%). | The rules are transparent but untested. Before any use, they need checking against an outcome such as relief, disputes or escalations, and the 36% review load needs checking against team capacity. |
-| **Only 35% of complaints carry a narrative.** 803,989 of 2,326,246 complaints have usable text. The rest can feed volume and timeliness reporting but not the classifier. | The project keeps two populations: the classifier covers complaints with narratives, while the Power BI exports keep all 2.33M complaints so volume KPIs aren't understated. |
+| **Only 35% of complaints carry a narrative.** 803,989 of 2,326,246 complaints have usable text. The rest can feed volume and timeliness reporting but not the classifier. | The project keeps two populations: the classifier covers complaints with narratives, while notebook 07's Power BI exports keep all 2.33M complaints so volume KPIs aren't understated. |
 
 ---
 
@@ -90,13 +90,15 @@ More screenshots: [classification result](docs/screenshots/02_complaint_classifi
 
 ## Power BI exports
 
-`scripts/export_powerbi_tables.py` builds a star schema from all 2,326,246 complaints:
+Notebook 07 builds a star schema from all 2,326,246 complaints:
 
 - a 29-column fact table
 - date, category, company (6,193), state, response and channel dimensions
 - monthly KPI tables, and data-quality and model/RAG monitoring tables
 
-The [dashboard spec](docs/powerbi_dashboard_spec.md) and [DAX measures](docs/powerbi_dax_measures.md) define the report pages. A finished Power BI report on CFPB complaint data is in [financial-complaint-risk-monitoring-powerbi](https://github.com/namarshi-data/financial-complaint-risk-monitoring-powerbi).
+`scripts/export_powerbi_tables.py` is a lighter export: three tables built from complaints that have a narrative, using the 1,000-complaint sample by default. Those three tables (996 complaints after the 40-character text filter) feed the finished report in [financial-complaint-risk-monitoring-powerbi](https://github.com/namarshi-data/financial-complaint-risk-monitoring-powerbi).
+
+The [dashboard spec](docs/powerbi_dashboard_spec.md) and [DAX measures](docs/powerbi_dax_measures.md) define the report pages.
 
 ---
 

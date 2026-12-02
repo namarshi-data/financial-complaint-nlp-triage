@@ -10,7 +10,8 @@ def load_classifier(model_path: str | Path) -> Any:
     model_path = Path(model_path)
     if not model_path.exists():
         raise FileNotFoundError(
-            f"Model not found: {model_path}. Run `make train-baseline` first."
+            f"Model not found: {model_path}. Restore models/baseline_tfidf_logreg.joblib from the "
+            "repository, or run `make train-baseline` for a sample-only demo model."
         )
     return joblib.load(model_path)
 

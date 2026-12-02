@@ -4,7 +4,7 @@ This project uses separate dependency files to avoid conflicts between the main 
 
 ## Main Environment
 
-Use this environment for the core portfolio demo:
+Use this environment for the app, API, baseline models, TF-IDF retrieval, Power BI exports and tests:
 
 - Streamlit app
 - FastAPI backend

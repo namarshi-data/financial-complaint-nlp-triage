@@ -2,20 +2,19 @@
 
 ## Purpose
 
-This guide explains how to run, test, and deploy the financial complaint intelligence project. It is written for a recruiter or technical reviewer who wants to confirm that the project is not only a notebook, but a working application with API and deployment structure.
+This guide explains how to run, test and deploy the project: the Streamlit app, the FastAPI service, Docker, and the Power BI exports.
 
 ---
 
 ## Deployment Options
 
-| Option | Purpose | Best For |
-|---|---|---|
-| Local Streamlit app | Interactive business demo | Recruiter portfolio walkthrough |
-| FastAPI backend | API testing and system integration | Technical interview discussion |
-| Docker | Reproducible containerized run | Deployment readiness |
-| Azure App Service / Container Apps | Cloud-hosted demo | Canadian finance/cloud alignment |
-| Azure Machine Learning endpoint | Model scoring endpoint | Production ML architecture |
-| Power BI export | Dashboard and reporting layer | BI analyst / finance analyst roles |
+| Option | Purpose |
+|---|---|
+| Local Streamlit app | Analyze one complaint at a time |
+| FastAPI backend | Integration and Swagger testing |
+| Docker | Reproducible containerized run of the app |
+| Azure App Service / Container Apps | Possible cloud hosting (not set up in this repo) |
+| Power BI exports | Reporting tables for Power BI Desktop |
 
 ---
 
@@ -38,7 +37,7 @@ Recommended local setup:
 ### 1. Clone or open the project
 
 ```powershell
-git clone https://github.com/YOUR_USERNAME/financial-complaint-analytics-nlp-agent.git
+git clone https://github.com/namarshi-data/financial-complaint-analytics-nlp-agent.git
 cd financial-complaint-analytics-nlp-agent
 ```
 
@@ -86,21 +85,18 @@ pip install -r requirements.txt
 
 ---
 
-## Train Baseline Model
+## Classifier
 
-Windows PowerShell:
+The full-data classifier (`models/baseline_tfidf_logreg.joblib`, trained in notebook 03 on 643,191 complaints) is committed, so the app and API work without training.
+
+To train a small demo model on the 1,000-complaint sample instead:
 
 ```powershell
 $env:PYTHONPATH="src"
 python scripts/train_baseline_demo.py
 ```
 
-Expected outputs:
-
-```text
-models/baseline_tfidf_logreg.joblib
-reports/baseline_metrics.json
-```
+This writes `models/baseline_tfidf_logreg_sample.joblib` and `reports/baseline_metrics_sample.json`, and never overwrites the full-data model.
 
 ---
 
@@ -206,15 +202,16 @@ Expected response fields:
 python -m pytest -q
 ```
 
-Expected result:
-
-```text
-3 passed
-```
+Expected result: all tests pass (3 tests at present).
 
 ---
 
 ## Export Power BI Tables
+
+Two exports exist:
+
+- **Notebook 07** builds the full star schema from all 2,326,246 complaints in `data/raw/complaints.csv` (fact table, six dimensions, KPI and monitoring tables).
+- **`scripts/export_powerbi_tables.py`** writes three lighter tables from complaints that have a narrative. It uses the 1,000-complaint sample by default; pass `--input data/raw/complaints.csv` for the full extract.
 
 ```powershell
 $env:PYTHONPATH="src"

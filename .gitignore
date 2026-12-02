@@ -219,3 +219,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Sample-only demo outputs from `make train-baseline`
+models/*_sample.joblib
+reports/baseline_metrics_sample.json
+
+# Data: raw extracts and generated exports stay local
+data/raw/*
+!data/raw/.gitkeep
+data/interim/*
+!data/interim/.gitkeep
+data/processed/**/*.csv

@@ -1,6 +1,6 @@
 # Uploaded Data Profile
 
-The uploaded archive `Data (18).zip` contains one file: `Data/complaints.csv`.
+Profile of the CFPB Consumer Complaint Database extract used for modelling (`data/raw/complaints.csv`, not committed).
 
 ## Profile Summary
 

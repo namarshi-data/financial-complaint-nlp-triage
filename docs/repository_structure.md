@@ -2,48 +2,29 @@
 
 ```text
 financial-complaint-analytics-nlp-agent/
-│
-├── api/                         # FastAPI backend
-├── app/                         # Streamlit app
-├── assets/                      # Architecture notes and diagrams
-├── configs/                     # YAML configuration
-├── data/                        # Sample and processed data
-├── docs/                        # Documentation and screenshots
-├── knowledge_base/              # RAG policy documents
-├── models/                      # Generated model and retrieval artifacts
-├── notebooks/                   # Professional workflow notebooks
-├── reports/                     # Metrics and data profile outputs
-├── scripts/                     # Training and export scripts
-├── src/complaint_ai/            # Source package
-├── tests/                       # pytest validation tests
-├── Dockerfile
-├── docker-compose.yml
+├── .github/workflows/ci.yml      Compiles the code and runs the tests on every push to main
+├── api/main.py                   FastAPI service: GET /health, POST /predict
+├── app/streamlit_app.py          Analyst app for one complaint at a time
+├── assets/                       Architecture diagram (Mermaid)
+├── configs/config.yaml           Reference settings
+├── data/
+│   ├── raw/                      CFPB extract goes here (not committed)
+│   ├── sample/                   complaints_sample_1000.csv, the first 1,000 narratives in the extract
+│   └── processed/powerbi/        Power BI exports (generated, not committed)
+├── docs/                         Architecture, model card, API, deployment, data dictionary, Power BI, setup guides
+├── knowledge_base/policies/      Five demo complaint-handling policies used for retrieval
+├── models/
+│   ├── baseline_tfidf_logreg.joblib   Full-data classifier served by the app and API
+│   ├── policy_faiss.index             TF-IDF retrieval index
+│   └── policy_metadata.json           Index metadata and policy text chunks
+├── notebooks/                    01–07: data understanding to Power BI exports
+├── reports/                      Metrics, model comparison, risk register, audits
+├── scripts/                      Sample creation, demo training, Power BI export
+├── src/complaint_ai/             Cleaning, models, priority rules, retrieval, reply drafting
+├── tests/                        Unit tests
+├── Dockerfile, docker-compose.yml
 ├── Makefile
-├── requirements.txt
-├── requirements-ml.txt
-├── requirements-rag-advanced.txt
-├── requirements-tf210-gpu.txt
-├── requirements-transformers-gpu.txt
-└── README.md
+└── requirements*.txt             Main app environment plus optional ML, RAG and GPU environments
 ```
 
-## Folder Purpose
-
-| Folder | Purpose |
-|---|---|
-| `api/` | FastAPI application and endpoints |
-| `app/` | Streamlit analyst-facing application |
-| `configs/` | Configuration files for model and app settings |
-| `data/` | Sample data and generated processed outputs |
-| `docs/` | Project documentation and screenshots |
-| `knowledge_base/` | Local complaint-handling policy documents for RAG |
-| `models/` | Local generated model and retrieval artifacts |
-| `notebooks/` | Step-by-step analytics, modelling, RAG, and BI export notebooks |
-| `reports/` | Metrics, profiles, and analysis outputs |
-| `scripts/` | Repeatable command-line workflows |
-| `src/complaint_ai/` | Reusable source package |
-| `tests/` | pytest validation tests |
-
-## Data and Artifact Notes
-
-Large raw files, generated model binaries, processed outputs, and secrets should not be committed to GitHub unless they are intentionally small, sanitized demo artifacts.
+Raw data, processed exports, secrets and sample-only model files are excluded by `.gitignore`.

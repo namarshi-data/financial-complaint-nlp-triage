@@ -20,7 +20,7 @@ Complaint ID
 
 ## Source Complaint Fields
 
-| Column | Suggested Type | Meaning | Portfolio Use | Data Quality / Governance Rule |
+| Column | Suggested Type | Meaning | Use in the Project | Data Quality / Governance Rule |
 |---|---|---|---|---|
 | `Date received` | Date | Date the complaint was received | Trend analysis, monthly volume, SLA aging | Must be parseable as a date |
 | `Product` | Text / Category | Main financial product category | Primary classification target and dashboard slicer | Standardize labels before modeling |

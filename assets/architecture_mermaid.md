@@ -1,20 +1,19 @@
 ```mermaid
 flowchart TD
-    raw[Raw Complaints CSV] --> validate[Schema & Data Quality Validation]
-    validate --> prep[Text Cleaning + Label Normalization]
-    prep --> baseline[TF-IDF Logistic Regression]
-    prep --> lstm[LSTM + Attention]
-    prep --> bert[BERT / RoBERTa]
-    baseline --> compare[Model Comparison]
+    raw[CFPB complaints CSV] --> validate[Schema and data-quality checks]
+    validate --> prep[Text cleaning and label mapping]
+    prep --> tfidf[TF-IDF models: logistic regression, linear SVC, naive Bayes]
+    prep --> lstm[LSTM + attention]
+    prep --> bert[DistilBERT on balanced samples]
+    tfidf --> compare[Model comparison]
     lstm --> compare
     bert --> compare
-    prep --> risk[Priority & Escalation Rules]
-    policies[Policy Docs] --> embed[Sentence Embeddings]
-    embed --> faiss[FAISS Vector Index]
-    faiss --> rag[RAG Retriever]
-    compare --> serve[FastAPI / Streamlit]
-    risk --> serve
-    rag --> agent[Azure OpenAI Response Agent]
-    serve --> agent
-    agent --> audit[Human Review + Audit Trail]
+    compare --> serve[Streamlit app / FastAPI]
+    serve --> risk[Priority rules and review flag]
+    policies[Five demo policy documents] --> index[TF-IDF index, or embeddings + FAISS]
+    index --> rag[Policy retriever]
+    risk --> agent[Reply draft: template, or Azure OpenAI if configured]
+    rag --> agent
+    agent --> review[Analyst review]
+    prep --> bi[Notebook 07: Power BI exports]
 ```

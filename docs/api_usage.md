@@ -42,12 +42,14 @@ The API response is designed to return structured outputs that can support analy
 ## Example `curl` Request
 
 ```bash
-curl -X POST http://localhost:8000/predict   -H "Content-Type: application/json"   -d "{"text":"There are unauthorized transactions on my bank account. I did not make these purchases and I am worried someone has access to my account.","generate_reply":true}"
+curl -X POST http://localhost:8000/predict \
+  -H "Content-Type: application/json" \
+  -d '{"text": "There are unauthorized transactions on my bank account. I did not make these purchases and I am worried someone has access to my account.", "generate_reply": true}'
 ```
 
 ## Governance Notes
 
-The API is designed for portfolio demonstration and analyst-support workflows. It should not be used as an automated customer decisioning system.
+The API supports analyst workflows. It should not be used as an automated customer decisioning system.
 
 Before production use, the API would need:
 

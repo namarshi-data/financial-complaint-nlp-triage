@@ -17,7 +17,7 @@ st.set_page_config(
 )
 
 st.title("Financial Customer Complaint Intelligence & Resolution Agent")
-st.caption("LSTM/BERT-ready NLP classification + FAISS RAG + Azure OpenAI response drafting")
+st.caption("TF-IDF classification · rule-based priority · policy retrieval · analyst-review drafts (Azure OpenAI optional)")
 
 sample_text = """I found incorrect information on my credit report and the company keeps saying it verified the account. This is damaging my credit score and I need it fixed urgently."""
 
@@ -27,13 +27,13 @@ with st.sidebar:
     use_rag = st.checkbox("Use RAG policy retrieval", value=True)
     use_llm = st.checkbox("Generate response draft", value=True)
     st.divider()
-    st.markdown("Run `make train-baseline` and `make build-rag` before production demo.")
+    st.markdown("The committed model and policy index load by default. Run `make build-rag` after editing the policy documents.")
 
 complaint = st.text_area("Paste customer complaint", value=sample_text, height=180)
 
 if st.button("Analyze Complaint", type="primary"):
     if not Path(model_path).exists():
-        st.error("Model file not found. Run `make train-baseline` first.")
+        st.error("Model file not found. Restore models/baseline_tfidf_logreg.joblib from the repository, or run `make train-baseline` and use models/baseline_tfidf_logreg_sample.joblib.")
         st.stop()
 
     prediction = predict_category(complaint, model_path=model_path)
